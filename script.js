@@ -1,4 +1,4 @@
-const VERSION = "v10.99";
+const VERSION = "v10.99-studio-update";
 // v10.99: Separate expansion-module checkbox and quantity dropdown per phone row; compatible power supplies in Additional accessories.
 // v10.98: V12 auto-adds only USB-C 65W power; X32 retains automatic PoE injector.
 // v10.97: Multi-phone-only Audio; per-row model-filtered accessories, TAA Edge E module, explicit pack quantities and supplied MSRPs.
@@ -98,6 +98,81 @@ async function init() {
   const res = await fetch('skus_merged.json?v=' + encodeURIComponent(VERSION) + '&t=' + Date.now(), { cache: 'no-store' });
   if (!res.ok) throw new Error('Failed to load skus_merged.json (' + res.status + ')');
   const catalog = await res.json();
+  // Verified service SKUs; prices are estimates pending U.S. MSRP confirmation.
+  Object.assign(catalog, {
+  "UT3P9PV": {
+    "description": "1 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 135
+  },
+  "UT3Q0PV": {
+    "description": "3 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 316
+  },
+  "UT3Q2PV": {
+    "description": "5 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 521
+  },
+  "UT3Q5PV": {
+    "description": "1 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 208
+  },
+  "UT3Q6PV": {
+    "description": "3 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 488
+  },
+  "UT3Q8PV": {
+    "description": "5 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 814
+  },
+  "UU0M9PV": {
+    "description": "1 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 135
+  },
+  "UU0N0PV": {
+    "description": "3 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 316
+  },
+  "UU0N2PV": {
+    "description": "5 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 521
+  },
+  "UU0N5PV": {
+    "description": "1 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 208
+  },
+  "UU0N6PV": {
+    "description": "3 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 488
+  },
+  "UU0N8PV": {
+    "description": "5 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "msrp": 814
+  },
+  "UU4B1PV": {
+    "description": "1 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "msrp": 135
+  },
+  "UU4B2PV": {
+    "description": "3 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "msrp": 316
+  },
+  "UU4B4PV": {
+    "description": "5 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "msrp": 521
+  },
+  "UU4B7PV": {
+    "description": "1 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "msrp": 208
+  },
+  "UU4B8PV": {
+    "description": "3 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "msrp": 488
+  },
+  "UU4C0PV": {
+    "description": "5 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "msrp": 814
+  }
+});
 
   // ---------- helpers ----------
   const getItem = sku => {
@@ -244,7 +319,7 @@ async function init() {
     return 8;
   }
   function supportRankForKey(key) {
-    if (["x32", "x52", "x72", "g62", "g9plus_mtr", "zoom_pc"].includes(key)) return 0;
+    if (["x32", "x52", "x72", "g62", "g9plus_mtr", "zoom_pc", "studio5_mtr", "studio7_mtr", "studio7_zoom"].includes(key)) return 0;
     if (["v12", "v52", "v72", "r30"].includes(key)) return 1;
     if (key === "g6_dock") return 2;
     if (key === "tc10") return 3;
@@ -330,6 +405,9 @@ async function init() {
   const SUPPORT_MAP = {
     tc10:       { poly1: "P37760112", poly3: "P37760312", poly5: "UF4W1PV", analyze1: "UR5F3PV", analyze3: "UR5F4PV", analyze5: "UR5F6PV" },
     g9plus_mtr: { poly1: "P88230112", poly3: "P88230312", poly5: "UJ9E5PV", analyze1: "UR5J9PV", analyze3: "UR5K0PV", analyze5: "UR5K2PV" },
+    studio5_mtr: { poly1: "UT3P9PV", poly3: "UT3Q0PV", poly5: "UT3Q2PV", analyze1: "UT3Q5PV", analyze3: "UT3Q6PV", analyze5: "UT3Q8PV" },
+    studio7_mtr: { poly1: "UU0M9PV", poly3: "UU0N0PV", poly5: "UU0N2PV", analyze1: "UU0N5PV", analyze3: "UU0N6PV", analyze5: "UU0N8PV" },
+    studio7_zoom: { poly1: "UU4B1PV", poly3: "UU4B2PV", poly5: "UU4B4PV", analyze1: "UU4B7PV", analyze3: "UU4B8PV", analyze5: "UU4C0PV" },
     zoom_pc:    { poly1: "P88120112", poly3: "P88120312", poly5: null,     analyze1: "UR8H2PV", analyze3: "UR8H3PVNK", analyze5: null },
     r30:        { poly1: "U73U3PV",   poly3: "U73U4PV",   poly5: null,     analyze1: "UR8B2PV", analyze3: "UR8B3PV", analyze5: null },
     g62:        { poly1: "U86WDPV",   poly3: "U77D3PV",   poly5: "UL5V0PV", analyze1: "UR4H9PV", analyze3: "UR4J0PV", analyze5: "UR4J2PV" },
@@ -396,10 +474,17 @@ async function init() {
     return true;
   };
 
-  // Room PC option matrix (Studio 5 / Studio 7 / G9+). Do not invent missing SKUs.
+  // Room PC option matrix (Studio 5 / Studio 7). Do not invent missing SKUs.
   const PC_SKU_SET = new Set(["DS1E8AW", "DS1G9AW", "A1ZB6AW#ABA", "DS1R6AW", "DS0W9AW", "DS1R5AW", "A2TP1AA"]);
-  const PC_CHOICE_ORDER = ["studio5", "studio7", "g9plus"];
-  const PC_CHOICE_NAMES = { studio5: "Studio 5", studio7: "Studio 7", g9plus: "G9+" };
+  const PC_CHOICE_ORDER = ["studio5", "studio7"];
+  const PC_CHOICE_NAMES = { studio5: "Studio 5", studio7: "Studio 7" };
+  const PC_SUPPORT_KEYS = ["g9plus_mtr", "zoom_pc", "studio5_mtr", "studio7_mtr", "studio7_zoom"];
+  function pcSupportKey(sku, platform) {
+    if (sku === "DS1E8AW") return "studio5_mtr";
+    if (sku === "DS1G9AW") return "studio7_mtr";
+    if (sku === "DS1R5AW") return "studio7_zoom";
+    return null;
+  }
 
   function normalizePcPlatform(platform) {
     if (platform === "Microsoft Teams" || platform === "teams") return "teams";
@@ -416,14 +501,14 @@ async function init() {
     const p = normalizePcPlatform(platform);
     const restricted = pcFlagsRestricted(flags);
     if (p === "teams") {
-      if (restricted) return { studio5: "DS1R6AW", studio7: "DS0W9AW", g9plus: "A2TP1AA" };
-      return { studio5: "DS1E8AW", studio7: "DS1G9AW", g9plus: "A1ZB6AW#ABA" };
+      if (restricted) return { studio5: "DS1R6AW", studio7: "DS0W9AW" };
+      return { studio5: "DS1E8AW", studio7: "DS1G9AW" };
     }
     if (p === "zoom") {
-      if (restricted) return { studio5: null, studio7: null, g9plus: null };
-      return { studio5: null, studio7: "DS1R5AW", g9plus: null };
+      if (restricted) return { studio5: null, studio7: null };
+      return { studio5: null, studio7: "DS1R5AW" };
     }
-    return { studio5: null, studio7: null, g9plus: null };
+    return { studio5: null, studio7: null };
   }
   function defaultPcChoice(platform, flags, roomSize) {
     const p = normalizePcPlatform(platform);
@@ -431,8 +516,7 @@ async function init() {
     const restricted = pcFlagsRestricted(flags);
     let choice = null;
     if (p === "teams") {
-      if (restricted) choice = (roomSize === "Small" || roomSize === "Medium") ? "studio5" : "studio7";
-      else choice = "g9plus";
+      choice = (roomSize === "Small" || roomSize === "Medium") ? "studio5" : "studio7";
     } else if (p === "zoom") {
       choice = restricted ? null : "studio7";
     }
@@ -3135,18 +3219,21 @@ async function init() {
     }
     if (showPc) {
       const opts = getPcOptionMatrix(bom.pcPlatform, bom.pcFlags);
-      const allNull = !opts.studio5 && !opts.studio7 && !opts.g9plus;
+      const allNull = !opts.studio5 && !opts.studio7;
       html += `<div>`;
       html += `<div class="block font-medium mb-2">Room compute</div>`;
       if (allNull) {
         html += `<p class="text-xs text-gray-600 mb-2">No TAA/No-Radio Zoom compute SKU in this catalog (do not invent).</p>`;
+      }
+      if (bom.supportTerm && pcFlagsRestricted(bom.pcFlags) && !allNull) {
+        html += `<p class="text-xs text-amber-800 mb-2">Confirm the support SKU for the selected TAA room compute; it is not included automatically.</p>`;
       }
       PC_CHOICE_ORDER.forEach(choice => {
         const sku = opts[choice];
         const disabled = !sku;
         const checked = bom.pcChoice === choice && !!sku;
         const title = PC_CHOICE_NAMES[choice] || choice;
-        const skuNote = sku === "A2TP1AA" ? " (includes TC10)" : "";
+        const skuNote = "";
         html += renderChoiceRowHtml("pc-choice-cb", "data-pc-choice", choice, title, sku, includePrices, checked, disabled, skuNote);
       });
       html += `</div>`;
@@ -3208,17 +3295,8 @@ async function init() {
       lastBom.hasInRoomTc10 = true;
     }
     const supportTerm = lastBom.supportTerm;
-    if (lastBom.pcPlatform === "teams") {
-      if (supportTerm && !resultsHaveSupport(lastBom.results, "g9plus_mtr")) {
-        addSupport(lastBom.results, "g9plus_mtr", supportTerm);
-      }
-      removeSupportKey(lastBom.results, "zoom_pc");
-    } else if (lastBom.pcPlatform === "zoom") {
-      removeSupportKey(lastBom.results, "g9plus_mtr");
-      if (supportTerm && !resultsHaveSupport(lastBom.results, "zoom_pc")) {
-        addSupport(lastBom.results, "zoom_pc", supportTerm);
-      }
-    }
+    PC_SUPPORT_KEYS.forEach(key => removeSupportKey(lastBom.results, key));
+    addSupport(lastBom.results, pcSupportKey(sku, lastBom.pcPlatform), supportTerm, qty);
     renderBom();
   }
 
@@ -3440,12 +3518,10 @@ async function init() {
         pcChoice = defaultPcChoice(pcPlatform, flags, roomSize);
         if (pcChoice && pcOpts[pcChoice]) {
           addLine(results, pcOpts[pcChoice]);
-          if (pcPlatform === "teams") addSupport(results, "g9plus_mtr", supportTerm);
-          else addSupport(results, "zoom_pc", supportTerm);
+          addSupport(results, pcSupportKey(pcOpts[pcChoice], pcPlatform), supportTerm);
         }
-        const g9TaaKit = pcChoice && pcOpts[pcChoice] === "A2TP1AA";
-        if (!g9TaaKit) addInRoomTc10();
-        hasInRoomTc10 = !g9TaaKit;
+        addInRoomTc10();
+        hasInRoomTc10 = true;
       }
       // Google Meet: USB bar only, no PC, no TC10
     } else if (typeOfSystem === "Android appliance based solution") {
