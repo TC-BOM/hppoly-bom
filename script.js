@@ -101,75 +101,75 @@ async function init() {
   // Verified service SKUs; prices are estimates pending U.S. MSRP confirmation.
   Object.assign(catalog, {
   "UT3P9PV": {
-    "description": "1 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "1 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms",
     "msrp": 135
   },
   "UT3Q0PV": {
-    "description": "3 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "3 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms",
     "msrp": 316
   },
   "UT3Q2PV": {
-    "description": "5 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "5 Year Poly+ HP Poly Studio 5 Room Compute with Microsoft Teams Rooms",
     "msrp": 521
   },
   "UT3Q5PV": {
-    "description": "1 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "1 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms",
     "msrp": 208
   },
   "UT3Q6PV": {
-    "description": "3 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "3 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms",
     "msrp": 488
   },
   "UT3Q8PV": {
-    "description": "5 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "5 Year Poly+ Analyze HP Poly Studio 5 Room Compute with Microsoft Teams Rooms",
     "msrp": 814
   },
   "UU0M9PV": {
-    "description": "1 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "1 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms",
     "msrp": 135
   },
   "UU0N0PV": {
-    "description": "3 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "3 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms",
     "msrp": 316
   },
   "UU0N2PV": {
-    "description": "5 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "5 Year Poly+ HP Poly Studio 7 Room Compute with Microsoft Teams Rooms",
     "msrp": 521
   },
   "UU0N5PV": {
-    "description": "1 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "1 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms",
     "msrp": 208
   },
   "UU0N6PV": {
-    "description": "3 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "3 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms",
     "msrp": 488
   },
   "UU0N8PV": {
-    "description": "5 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms (estimated MSRP)",
+    "description": "5 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Microsoft Teams Rooms",
     "msrp": 814
   },
   "UU4B1PV": {
-    "description": "1 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "description": "1 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms",
     "msrp": 135
   },
   "UU4B2PV": {
-    "description": "3 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "description": "3 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms",
     "msrp": 316
   },
   "UU4B4PV": {
-    "description": "5 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "description": "5 Year Poly+ HP Poly Studio 7 Room Compute with Zoom Rooms",
     "msrp": 521
   },
   "UU4B7PV": {
-    "description": "1 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "description": "1 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms",
     "msrp": 208
   },
   "UU4B8PV": {
-    "description": "3 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "description": "3 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms",
     "msrp": 488
   },
   "UU4C0PV": {
-    "description": "5 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms (estimated MSRP)",
+    "description": "5 Year Poly+ Analyze HP Poly Studio 7 Room Compute with Zoom Rooms",
     "msrp": 814
   }
 });
